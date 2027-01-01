@@ -19,17 +19,10 @@
 <body>
 <h1>Wegerich – Privacy Policy / Datenschutzerklärung</h1>
 <nav><a href="#en">English</a> · <a href="#de" lang="de">Deutsch</a></nav>
-<blockquote>
-<p><strong>Draft (2026-12-12), to be completed and published by the developer.</strong> Replace every
-<code>«…»</code> with your details, have it checked if in doubt (this is not legal advice), publish it at
-a public URL and enter that URL in App Store Connect. Keep it in step with
-<code>Wegerich/Resources/PrivacyInfo.xcprivacy</code> and <code>AppPrivacy.md</code> whenever servers change
-(<code>Wegerich/App/AppConfiguration.swift</code>).</p>
-</blockquote>
 <section id="en" lang="en">
 <h2>English</h2>
-<strong>Contact:</strong> «e-mail address»<br>
-Last updated: 26.12.2026</p>
+<strong>Contact:</strong> polysom-apps@mailbox.org<br>
+Last updated: 01.01.2027</p>
 <h3>Summary</h3>
 <p>Wegerich has no user accounts, no analytics, no advertising and no tracking. There is no
 Wegerich server: your tracks, routes, recordings, photos and settings stay on your device and
@@ -39,6 +32,13 @@ asks the public services listed below. These requests contain only what the serv
 <ul>
 <li><strong>Tracks, routes and hike recordings</strong> are stored in the app on your device. They leave it only
 when you share them yourself (export a GPX file, AirDrop, mail, QR code).</li>
+<li><strong>Hiking statistics and walking speed:</strong> if you turn on saving hikes automatically,
+the app keeps a list of your hikes (name, area, times, distance, exertion). With "Learn Walking
+Speed from Hikes" on, it works out your walking speed from your last hikes; you can delete
+this data in Settings. Both stay on your device.</li>
+<li><strong>Route texts</strong> you paste or write are stored with the track on your device. To
+place them on the map, the app looks up place names from the text in the downloaded regions; names
+they do not know may be looked up with Photon (see below), never the text itself.</li>
 <li><strong>Pins</strong>, including the meeting point, are stored on your device. If you share one, the text you
 send contains its name, address, coordinates and links to Google Maps and Apple Maps. The address
 comes from a downloaded region; only where none has it is it looked up with Photon (see below).
@@ -47,8 +47,9 @@ Without a connection, the app uses the map on the device.</li>
 "Look Up Address", which asks Photon (see below).</li>
 <li><strong>Your position</strong> is used on the device: to show it on the map, to record a hike, to tell you
 when you leave your route and to find places nearby. While hiking, the app also uses your
-position in the background, which iOS shows with the location indicator. The position itself is
-not sent anywhere; see the services below for the coarse areas that are.</li>
+position in the background, which iOS shows with the location indicator. The services
+  below mostly get only a coarse area. Your exact position is sent only while "Get Help" is open where no
+  downloaded region has addresses, when you open "Getting There", and when you tap the link to the drone map.</li>
 <li><strong>Photos and camera:</strong> a photo or scanned page you choose for "Route from Photo" and the camera
 image when scanning QR codes are processed only on the device and are not stored after use.
 Text on the photo is read on the device; place names that no downloaded region knows may be
@@ -79,12 +80,14 @@ what "this route" means; it is not offered in search or suggestions.</li>
 the first aid pages from data in the app, also without a connection. While "Get Help" is open, it
 shows the address of a house nearby, because the emergency services ask for it first: from a
 downloaded region, and only where none has addresses, your exact position is sent to Photon to
-look it up (see below). "Call 112" hands the number to your phone's Phone app. Otherwise your
+look it up (see below). The emergency number
+follows the country you are in. The app finds the country on your device, from data in the app, and remembers
+only the last country there. A call button hands the number to your phone's Phone app. Otherwise your
 position leaves the device only if you tap "Copy" or "Send as Text" and pass it on yourself. The ticks and own items of the first aid kit
 list are stored on your device (and in your backup file).</li>
 <li><strong>Notifications</strong> (off route, weather warnings) are created on the device.</li>
-<li><strong>Backups:</strong> "Back Up Now" in Settings writes your tracks, recordings, pins and settings into one
-file that you save where you choose (for example iCloud Drive). Wegerich doesn't upload it anywhere.
+<li><strong>Backups:</strong> "Back Up Now" in Settings writes your tracks, recordings, pins, hiking statistics, learned
+  walking speed and settings into one file that you save where you choose (for example iCloud Drive). Wegerich doesn't upload it anywhere.
 To secure your private data, the file is encrypted with a password you choose, unless you decide to
 back up without one. The password is not sent anywhere; unless you switch "Remember on
 This Device" off, it is stored in this device's Keychain, where only Wegerich can read it. iOS may keep
@@ -92,10 +95,12 @@ it there after the app is deleted, so that a backup can be opened again after re
 the password can open the file; the developer cannot either.</li>
 <li><strong>Crash and hang reports</strong> that iOS hands the app (MetricKit) are stored on the device. They are
 sent only if you copy or share one yourself.</li>
+<li><strong>Feedback:</strong> "Feedback" in Settings opens a new message in your mail app with the versions of the app and
+of iOS. Nothing is sent until you send it; your address and message are then used only to answer you.</li>
 <li>Downloaded offline regions and caches are stored on the device and can be deleted in Settings.</li>
 </ul>
 <h3>Services the app contacts</h3>
-<p>Every request carries your device's IP address and the app's name and version ("Wegerich/x.y");
+<p>Every request carries your device's IP address and the app's name, version and support address;
 the operators may keep server logs under their own privacy policies. The app sends no identifiers.</p>
 <div class="table">
 <table>
@@ -105,14 +110,17 @@ the operators may keep server logs under their own privacy policies. The app sen
 <tbody>
 <tr><td>Map tiles (VersaTiles)</td><td>VersaTiles project, Germany (tiles.versatiles.org); region map files through Cloudflare, Inc. (download.versatiles.org)</td><td>Tile numbers of the map area you view; which parts of the map file a region needs</td><td>Map outside downloaded regions, region downloads</td></tr>
 <tr><td>Elevation data (Terrarium tiles)</td><td>Amazon Web Services (AWS Open Data)</td><td>Tile numbers of the area</td><td>Elevations, hillshading, contour lines</td></tr>
-<tr><td>Paths, places and hiking routes (Overpass API)</td><td>FOSSGIS e.V. (overpass-api.de, Germany); Private.coffee, a non-profit association (overpass.private.coffee, Austria)</td><td>Map areas of about 5 × 5 km</td><td>Planning and cleaning routes, places nearby, marked hiking routes on the map, outside downloaded regions</td></tr>
-<tr><td>Search (Photon)</td><td>komoot GmbH, Germany</td><td>Your search text and the map's centre rounded to about 1 km; for "Route from Photo", up to 10 place names read from the photo (no position, never the photo itself) that no downloaded region knows; when you share a pin or look up a house's address that no downloaded region has, the exact coordinates of that place; on the Emergency screen, where no downloaded region has addresses, your exact position</td><td>When you search, place a photo automatically, tap "Share" on a pin or "Look Up Address" on a house, and while "Get Help" is open on the Emergency screen</td></tr>
-<tr><td>Offline regions (Geofabrik)</td><td>Geofabrik GmbH, Germany</td><td>Which region you download or have downloaded</td><td>Region downloads, and checks for updates of downloaded regions (also in the background)</td></tr>
-<tr><td>Weather (Apple WeatherKit)</td><td>Apple Inc.</td><td>The centre of an area of about 5 × 5 km around your position; for a finished hike opened in the hiking statistics, the area of that hike and its hours</td><td>Weather in the browse panel, while hiking, and in the details of a finished hike</td></tr>
-<tr><td>Rain radar (Bright Sky, data of the Deutscher Wetterdienst)</td><td>Bright Sky, an open-source project (api.brightsky.dev)</td><td>Which square of about 32 × 32 km of the DWD radar grid you are in (not your position)</td><td>Only while hiking in Germany and its border areas, on days with rain in the forecast, at most every 10 minutes</td></tr>
+<tr><td>Paths, places and hiking routes (Overpass API)</td><td>Private.coffee, a non-profit association (overpass.private.coffee, Austria)</td><td>Map areas of about 5 × 5 km</td><td>Planning and cleaning routes, showing a track by the kind of way, places nearby and places to eat, marked hiking routes on the map, outside downloaded regions</td></tr>
+<tr><td>Search (Photon)</td><td>komoot GmbH, Germany</td><td>Your search text and the map's centre rounded to about 1 km; for "Route from Photo", up to 10 place names read from the photo (no position, never the photo itself) that no downloaded region knows; for route texts, up to 25 place names from the text that no downloaded region knows, with the middle of the route rounded to about 1 km; when you share a pin or look up a house's address that no downloaded region has, the exact coordinates of that place; on the Emergency screen, where no downloaded region has addresses, your exact position</td><td>When you search, place a photo automatically, add a route description, tap "Share" on a pin or "Look Up Address" on a house, and while "Get Help" is open on the Emergency screen</td></tr>
+<tr><td>Offline regions (Geofabrik)</td><td>Geofabrik GmbH, Germany</td><td>Which regions you download or have downloaded, and which regions you look at in the list (their size and outline)</td><td>The list of regions, region downloads, and checks for updates of downloaded regions (also in the background)</td></tr>
+<tr><td>Weather (Apple WeatherKit)</td><td>Apple Inc.</td><td>The centre of an area of about 5 × 5 km around your position and, on a track of more than 10 km, around its end; for a finished hike opened in the hiking statistics, the area of that hike and its hours</td><td>Weather on the map, while hiking, and in the details of a finished hike</td></tr>
+<tr><td>Rain radar (Bright Sky, data of the Deutscher Wetterdienst)</td><td>Bright Sky, an open-source project (api.brightsky.dev)</td><td>Which square of about 32 × 32 km of the DWD radar grid you are in (not your position)</td><td>Only while hiking in Germany and its border areas, on days with rain in the forecast, at most every 10 minutes, or every 5 minutes when thunderstorms are expected</td></tr>
 <tr><td>Rain radar on the map (Bright Sky, data of the Deutscher Wetterdienst)</td><td>Bright Sky, an open-source project (api.brightsky.dev)</td><td>A square of about 128 × 128 km of the DWD radar grid, placed on a fixed 64 km raster, around your area while hiking or around the area the map shows (not your position)</td><td>While the "Rain Radar" map layer is on, and while hiking when a severe weather warning is shown; at most every 5 minutes</td></tr>
+<tr><td>Radar status (DWD open data)</td><td>Deutscher Wetterdienst, Germany (opendata.dwd.de)</td><td>Nothing about you or the place: the start of a public file that lists which radars are working</td><td>Together with the rain radar, at most every 5 minutes</td></tr>
 <tr><td>Directions to a track (Apple MapKit)</td><td>Apple Inc.</td><td>Your position, or the starting point you chose, and the track's first point</td><td>Only when you open "Getting There"</td></tr>
 <tr><td>Google Maps (hand-off)</td><td>Google LLC</td><td>The track's first point and, if you chose one, your starting point (not your position)</td><td>Only when you tap "Open in Google Maps"; the Google Maps app or website opens and Google's privacy policy applies</td></tr>
+<tr><td>Apple Maps (hand-off)</td><td>Apple Inc.</td><td>The name and place of the stop or charging station; from "Getting There", the track's first point and your starting point</td><td>Only when you tap "Open in Maps" or "Open in Apple Maps", or a stop at the end of a hike or in a suggestion of the hike wizard; Apple's privacy policy applies</td></tr>
+<tr><td>Official drone map dipul (link)</td><td>DFS Deutsche Flugsicherung GmbH, Germany</td><td>The start of the selected track or, while hiking, your position</td><td>Only when you tap "May I fly a drone here?" (in Germany); the website opens in the browser and its own privacy policy applies</td></tr>
 </tbody>
 </table>
 </div>
@@ -124,7 +132,8 @@ path data © OpenStreetMap contributors.</p>
 and are in the legitimate interest of offering the app without our own servers (Art. 6(1)(f)
 GDPR). Apart from Apple (WeatherKit, MapKit), Google (only when you open Google Maps), Amazon Web Services (elevation tiles) and Cloudflare
 (region map files), whose own safeguards for transfers to the USA apply, the app's requests go to
-services in Germany and Austria. The app does not contact servers in Russia.</p>
+services operated from Germany or Austria, and to Bright Sky, whose server is in Germany. Some operators may use servers in
+other countries; their own privacy policies apply. The app does not contact servers in Russia.</p>
 <h3>Your rights</h3>
 <p>You can request information about, correction or deletion of personal data, restrict or object
 to processing and complain to a data protection authority. Because the app sends no identifiers
@@ -133,9 +142,8 @@ deleting it in the app or deleting the app.</p>
 </section>
 <section id="de" lang="de">
 <h2>Deutsch</h2>
-<p><strong>Verantwortlich:</strong> «Vor- und Nachname», «Straße und Hausnummer», «PLZ und Ort», «Land»<br>
-<strong>Kontakt:</strong> «E-Mail-Adresse»<br>
-Stand: «Datum»</p>
+<strong>Kontakt:</strong> polysom-apps@mailbox.org<br>
+Stand: 01.01.2027</p>
 <h3>Kurz gesagt</h3>
 <p>Wegerich hat keine Benutzerkonten, keine Analyse, keine Werbung und kein Tracking. Es gibt keinen
 Wegerich-Server: Tracks, Routen, Aufzeichnungen, Fotos und Einstellungen bleiben auf dem Gerät und
@@ -145,6 +153,15 @@ App die unten genannten öffentlichen Dienste. Diese Anfragen enthalten nur, was
 <ul>
 <li><strong>Tracks, Routen und Wanderaufzeichnungen</strong> werden in der App auf dem Gerät gespeichert. Sie
 verlassen es nur, wenn sie selbst geteilt werden (GPX-Export, AirDrop, Mail, QR-Code).</li>
+<li><strong>Wanderstatistik und Gehtempo:</strong> Ist das automatische Sichern von Wanderungen
+eingeschaltet, führt die App eine Liste der Wanderungen (Name, Gegend, Zeiten, Strecke,
+Anstrengung). Lernt die App das Gehtempo aus Wanderungen, berechnet sie es aus den letzten
+Aufzeichnungen; diese Daten lassen sich in den Einstellungen löschen. Beides bleibt auf dem
+Gerät.</li>
+<li><strong>Routentexte,</strong> die eingefügt oder geschrieben werden, werden mit dem Track auf
+dem Gerät gespeichert. Um sie auf der Karte zu platzieren, sucht die App Ortsnamen aus dem Text in
+den geladenen Regionen; Namen, die diese nicht kennen, können mit Photon nachgeschlagen werden
+(siehe unten), nie der Text selbst.</li>
 <li><strong>Markierungen</strong>, auch der Sammelpunkt, werden auf dem Gerät gespeichert. Beim Teilen einer
 Markierung enthält der gesendete Text Name, Adresse, Koordinaten und Links zu Google Maps und Apple
 Karten. Die Adresse kommt aus einer geladenen Region; nur wenn keine sie kennt, wird sie mit Photon
@@ -154,8 +171,9 @@ nach einem Tipp auf „Adresse nachschlagen“; dann wird Photon gefragt (siehe 
 <li><strong>Der Standort</strong> wird auf dem Gerät verwendet: um ihn auf der Karte zu zeigen, eine Wanderung
 aufzuzeichnen, beim Verlassen der Route zu warnen und Orte in der Nähe zu finden. Während einer
 Wanderung nutzt die App den Standort auch im Hintergrund; iOS zeigt das mit dem Standortsymbol an.
-Der Standort selbst wird nicht übertragen; welche groben Bereiche gesendet werden, steht bei den
-Diensten unten.</li>
+Die Dienste unten erhalten meist nur einen groben Bereich. Der genaue Standort wird nur gesendet, solange
+  „Hilfe holen“ geöffnet ist und keine geladene Region dort Adressen hat, beim Öffnen von „Anreise“ und nach
+  einem Tipp auf den Link zur Drohnenkarte.</li>
 <li><strong>Fotos und Kamera:</strong> Ein Foto oder eine gescannte Seite für „Route aus Foto“ und das Kamerabild
 beim Scannen von QR-Codes werden nur auf dem Gerät verarbeitet und danach nicht gespeichert.
 Text auf dem Foto wird auf dem Gerät gelesen; Ortsnamen, die keine geladene Region kennt, können
@@ -189,13 +207,15 @@ angeboten.</li>
 die Erste-Hilfe-Seiten aus Daten in der App, auch ohne Verbindung. Solange „Hilfe holen“ geöffnet
 ist, zeigt er die Adresse eines Hauses in der Nähe, weil die Leitstelle zuerst danach fragt: aus
 einer geladenen Region; nur wo keine Adressen hat, wird die genaue Position an Photon gesendet, um
-sie nachzuschlagen (siehe unten). „112 anrufen“ übergibt die Nummer an die Telefon-App. Sonst
+sie nachzuschlagen (siehe unten). Die Notrufnummer
+richtet sich nach dem Land der Position. Die App findet es auf dem Gerät, aus Daten in der App, und merkt
+sich dort nur das letzte Land. Ein Knopf zum Anrufen übergibt die Nummer an die Telefon-App. Sonst
 verlässt die Position das Gerät nur, wenn „Kopieren“ oder „Als Nachricht senden“ getippt und sie selbst weitergegeben wird. Häkchen und eigene
 Einträge der Liste für das Erste-Hilfe-Set werden auf dem Gerät gespeichert (und in der
 Backup-Datei).</li>
 <li><strong>Mitteilungen</strong> (Route verlassen, Wetterwarnungen) entstehen auf dem Gerät.</li>
-<li><strong>Backups:</strong> „Jetzt sichern“ in den Einstellungen schreibt Tracks, Aufzeichnungen, Markierungen und
-Einstellungen in eine Datei, deren Ablageort selbst gewählt wird (z. B. iCloud Drive). Wegerich
+<li><strong>Backups:</strong> „Jetzt sichern“ in den Einstellungen schreibt Tracks, Aufzeichnungen, Markierungen,
+  Wanderstatistik, gelerntes Gehtempo und Einstellungen in eine Datei, deren Ablageort selbst gewählt wird (z. B. iCloud Drive). Wegerich
 lädt sie nirgendwohin hoch. Zum Schutz der privaten Daten wird die Datei mit einem selbst gewählten
 Passwort verschlüsselt, außer es wird bewusst ohne Passwort gesichert. Das Passwort wird nirgendwohin
 übertragen. Ist „Auf diesem Gerät merken“ nicht ausgeschaltet, wird es im Schlüsselbund dieses Geräts
@@ -204,11 +224,13 @@ damit sich ein Backup nach einer Neuinstallation wieder öffnen lässt. Nur wer 
 Passwort kennt, kann die Datei öffnen; auch der Entwickler kann es nicht.</li>
 <li><strong>Absturz- und Hängerberichte</strong>, die iOS der App übergibt (MetricKit), werden auf dem Gerät
 gespeichert. Sie werden nur übertragen, wenn einer selbst kopiert oder geteilt wird.</li>
+<li><strong>Feedback:</strong> „Feedback“ in den Einstellungen öffnet eine neue Nachricht in der Mail-App mit den Versionen der
+App und von iOS. Übertragen wird sie erst beim Senden; Adresse und Nachricht dienen dann nur der Antwort.</li>
 <li>Geladene Offline-Regionen und Zwischenspeicher liegen auf dem Gerät und lassen sich in den
 Einstellungen löschen.</li>
 </ul>
 <h3>Dienste, die die App abfragt</h3>
-<p>Jede Anfrage enthält die IP-Adresse des Geräts sowie Name und Version der App („Wegerich/x.y“);
+<p>Jede Anfrage enthält die IP-Adresse des Geräts sowie Name, Version und Support-Adresse der App;
 die Betreiber können Server-Protokolle nach ihren eigenen Datenschutzerklärungen führen. Die App
 sendet keine Kennungen.</p>
 <div class="table">
@@ -219,14 +241,17 @@ sendet keine Kennungen.</p>
 <tbody>
 <tr><td>Kartenkacheln (VersaTiles)</td><td>VersaTiles-Projekt, Deutschland (tiles.versatiles.org); Karten-Dateien für Regionen über Cloudflare, Inc. (download.versatiles.org)</td><td>Kachelnummern des angezeigten Kartenausschnitts; welche Teile der Kartendatei eine Region braucht</td><td>Karte außerhalb geladener Regionen, Regionen laden</td></tr>
 <tr><td>Höhendaten (Terrarium-Kacheln)</td><td>Amazon Web Services (AWS Open Data)</td><td>Kachelnummern des Gebiets</td><td>Höhen, Schummerung, Höhenlinien</td></tr>
-<tr><td>Wege, Orte und Wanderwege (Overpass API)</td><td>FOSSGIS e. V. (overpass-api.de, Deutschland); Private.coffee, ein gemeinnütziger Verein (overpass.private.coffee, Österreich)</td><td>Kartenbereiche von etwa 5 × 5 km</td><td>Routen planen und bereinigen, Orte in der Nähe, markierte Wanderwege auf der Karte, außerhalb geladener Regionen</td></tr>
-<tr><td>Suche (Photon)</td><td>komoot GmbH, Deutschland</td><td>Der Suchtext und die Kartenmitte, auf etwa 1 km gerundet; bei „Route aus Foto“ bis zu 10 auf dem Foto gelesene Ortsnamen (ohne Standort, nie das Foto selbst), die keine geladene Region kennt; beim Teilen einer Markierung oder beim Nachschlagen der Adresse eines Hauses, die keine geladene Region kennt, die genauen Koordinaten dieses Ortes; auf dem Notfall-Bildschirm, wo keine geladene Region Adressen hat, die genaue Position</td><td>Beim Suchen, beim automatischen Platzieren eines Fotos, nach einem Tipp auf „Teilen“ bei einer Markierung oder „Adresse nachschlagen“ bei einem Haus und solange „Hilfe holen“ auf dem Notfall-Bildschirm geöffnet ist</td></tr>
-<tr><td>Offline-Regionen (Geofabrik)</td><td>Geofabrik GmbH, Deutschland</td><td>Welche Region geladen wird oder wurde</td><td>Regionen laden und geladene Regionen auf Aktualisierungen prüfen (auch im Hintergrund)</td></tr>
-<tr><td>Wetter (Apple WeatherKit)</td><td>Apple Inc.</td><td>Die Mitte eines Bereichs von etwa 5 × 5 km um den Standort; für eine in der Wanderstatistik geöffnete Wanderung deren Bereich und Stunden</td><td>Wetter im Startbereich, beim Wandern und in den Details einer beendeten Wanderung</td></tr>
-<tr><td>Regenradar (Bright Sky, Daten des Deutschen Wetterdienstes)</td><td>Bright Sky, ein Open-Source-Projekt (api.brightsky.dev)</td><td>In welchem Quadrat von etwa 32 × 32 km des DWD-Radarrasters sich das Gerät befindet (nicht der Standort)</td><td>Nur beim Wandern in Deutschland und seinen Grenzgebieten, an Tagen mit Regen in der Vorhersage, höchstens alle 10 Minuten</td></tr>
+<tr><td>Wege, Orte und Wanderwege (Overpass API)</td><td>Private.coffee, ein gemeinnütziger Verein (overpass.private.coffee, Österreich)</td><td>Kartenbereiche von etwa 5 × 5 km</td><td>Routen planen und bereinigen, einen Track nach Art des Weges zeigen, Orte in der Nähe und Einkehr, markierte Wanderwege auf der Karte, außerhalb geladener Regionen</td></tr>
+<tr><td>Suche (Photon)</td><td>komoot GmbH, Deutschland</td><td>Der Suchtext und die Kartenmitte, auf etwa 1 km gerundet; bei „Route aus Foto“ bis zu 10 auf dem Foto gelesene Ortsnamen (ohne Standort, nie das Foto selbst), die keine geladene Region kennt; bei Routentexten bis zu 25 Ortsnamen aus dem Text, die keine geladene Region kennt, mit der Mitte der Route, auf etwa 1 km gerundet; beim Teilen einer Markierung oder beim Nachschlagen der Adresse eines Hauses, die keine geladene Region kennt, die genauen Koordinaten dieses Ortes; auf dem Notfall-Bildschirm, wo keine geladene Region Adressen hat, die genaue Position</td><td>Beim Suchen, beim automatischen Platzieren eines Fotos, beim Hinzufügen einer Routenbeschreibung, nach einem Tipp auf „Teilen“ bei einer Markierung oder „Adresse nachschlagen“ bei einem Haus und solange „Hilfe holen“ auf dem Notfall-Bildschirm geöffnet ist</td></tr>
+<tr><td>Offline-Regionen (Geofabrik)</td><td>Geofabrik GmbH, Deutschland</td><td>Welche Regionen geladen werden oder wurden und welche in der Liste angesehen werden (ihre Größe und ihr Umriss)</td><td>Liste der Regionen, Regionen laden und geladene Regionen auf Aktualisierungen prüfen (auch im Hintergrund)</td></tr>
+<tr><td>Wetter (Apple WeatherKit)</td><td>Apple Inc.</td><td>Die Mitte eines Bereichs von etwa 5 × 5 km um den Standort und bei einem Track von mehr als 10 km um dessen Ende; für eine in der Wanderstatistik geöffnete Wanderung deren Bereich und Stunden</td><td>Wetter auf der Karte, beim Wandern und in den Details einer beendeten Wanderung</td></tr>
+<tr><td>Regenradar (Bright Sky, Daten des Deutschen Wetterdienstes)</td><td>Bright Sky, ein Open-Source-Projekt (api.brightsky.dev)</td><td>In welchem Quadrat von etwa 32 × 32 km des DWD-Radarrasters sich das Gerät befindet (nicht der Standort)</td><td>Nur beim Wandern in Deutschland und seinen Grenzgebieten, an Tagen mit Regen in der Vorhersage, höchstens alle 10 Minuten, bei erwartetem Gewitter alle 5 Minuten</td></tr>
 <tr><td>Regenradar auf der Karte (Bright Sky, Daten des Deutschen Wetterdienstes)</td><td>Bright Sky, ein Open-Source-Projekt (api.brightsky.dev)</td><td>Ein Quadrat von etwa 128 × 128 km des DWD-Radarrasters, auf einem festen 64-km-Raster, um die Umgebung beim Wandern oder um den gezeigten Kartenausschnitt (nicht der Standort)</td><td>Solange die Kartenebene „Regenradar“ an ist, und beim Wandern, solange eine schwere Wetterwarnung angezeigt wird; höchstens alle 5 Minuten</td></tr>
+<tr><td>Zustand der Radargeräte (DWD Open Data)</td><td>Deutscher Wetterdienst, Deutschland (opendata.dwd.de)</td><td>Nichts über Person oder Ort: der Anfang einer öffentlichen Datei, die nennt, welche Radargeräte arbeiten</td><td>Zusammen mit dem Regenradar, höchstens alle 5 Minuten</td></tr>
 <tr><td>Anreise zu einem Track (Apple MapKit)</td><td>Apple Inc.</td><td>Der Standort oder der gewählte Startpunkt und der erste Punkt des Tracks</td><td>Nur beim Öffnen von „Anreise“</td></tr>
 <tr><td>Google Maps (Übergabe)</td><td>Google LLC</td><td>Der erste Punkt des Tracks und, falls gewählt, der Startpunkt (nicht der Standort)</td><td>Nur nach einem Tipp auf „In Google Maps öffnen“; die Google-Maps-App oder -Website öffnet sich, es gilt Googles Datenschutzerklärung</td></tr>
+<tr><td>Apple Karten (Übergabe)</td><td>Apple Inc.</td><td>Name und Ort der Haltestelle oder Ladestation; aus „Anreise“ der erste Punkt des Tracks und der Startpunkt</td><td>Nur nach einem Tipp auf „In Karten öffnen“ oder „In Apple Karten öffnen“ oder auf eine Haltestelle am Ende einer Wanderung oder in einem Vorschlag des Wander-Assistenten; es gilt Apples Datenschutzerklärung</td></tr>
+<tr><td>Offizielle Drohnenkarte dipul (Link)</td><td>DFS Deutsche Flugsicherung GmbH, Deutschland</td><td>Der Start des ausgewählten Tracks oder während einer Wanderung der Standort</td><td>Nur nach einem Tipp auf „Darf hier eine Drohne fliegen?“ (in Deutschland); die Website öffnet sich im Browser, es gilt deren Datenschutzerklärung</td></tr>
 </tbody>
 </table>
 </div>
@@ -238,7 +263,9 @@ und Wegedaten © OpenStreetMap-Mitwirkende.</p>
 (Art. 6 Abs. 1 lit. b DSGVO), und liegen im berechtigten Interesse, die App ohne eigene Server
 anzubieten (Art. 6 Abs. 1 lit. f DSGVO). Abgesehen von Apple (WeatherKit, MapKit), Google (nur beim Öffnen von Google Maps), Amazon Web Services
 (Höhenkacheln) und Cloudflare (Karten-Dateien für Regionen), für deren Übermittlungen in die USA
-deren eigene Garantien gelten, gehen die Anfragen der App an Dienste in Deutschland und Österreich.
+deren eigene Garantien gelten, gehen die Anfragen der App an
+Dienste, die aus Deutschland oder Österreich betrieben werden, und an Bright Sky, dessen Server in Deutschland steht.
+Manche Betreiber nutzen möglicherweise Server in anderen Ländern; es gelten ihre eigenen Datenschutzerklärungen.
 Die App verbindet sich nicht mit Servern in Russland.</p>
 <h3>Rechte der Nutzer</h3>
 <p>Es besteht das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
